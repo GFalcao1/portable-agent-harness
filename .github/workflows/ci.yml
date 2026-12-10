@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Tests
+    # A push to a branch that has an open pull request would run twice.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    # The wrapper is POSIX only. Hosted macOS runners were left out: when none
+    # is free the job is cancelled, which marks a passing commit as failed.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pytest outside the checkout
+        run: |
+          python3 --version
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --quiet pytest
+
+      - name: Run installer, documentation and wrapper tests
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" -m pytest -q tests files/tests

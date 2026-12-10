@@ -1,0 +1,108 @@
+{
+  "orchestrator": {
+    "provider": "Claude Code parent",
+    "requested_model": "Sonnet 5.5",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "high",
+    "mode": "orchestrator",
+    "status": "READY"
+  },
+  "task-manager": {
+    "provider": "Claude Code CLI",
+    "requested_model": "Opus 5.5",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high",
+    "mode": "read-only",
+    "status": "READY"
+  },
+  "planner": {
+    "provider": "Codex CLI",
+    "requested_model": "Astra",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "mode": "read-only",
+    "status": "READY"
+  },
+  "researcher-primary": {
+    "provider": "AGY",
+    "requested_model": "Gemini 3.8 Flash",
+    "model": "gemini-3.8-flash-high",
+    "reasoning_effort": null,
+    "mode": "read-only",
+    "status": "READY",
+    "reason": "native effort embedded in the model id suffix (-high/-medium/-low); reasoning_effort stays null in the roster. Run a per-role smoke test on each machine before relying on it."
+  },
+  "researcher-deep": {
+    "provider": "Claude Code CLI",
+    "requested_model": "Fable 5.1",
+    "model": "claude-fable-5-1",
+    "reasoning_effort": "medium",
+    "mode": "read-only",
+    "status": "READY"
+  },
+  "codebase-explorer": {
+    "provider": "Claude Code CLI",
+    "requested_model": "Sonnet 5.5",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "medium",
+    "mode": "read-only",
+    "status": "READY"
+  },
+  "implementer": {
+    "provider": "Claude Code CLI",
+    "requested_model": "Sonnet 5.5",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "medium",
+    "mode": "write",
+    "status": "READY"
+  },
+  "implementation-worker": {
+    "provider": "AGY",
+    "requested_model": "Gemini 3.8 Flash",
+    "model": "gemini-3.8-flash-medium",
+    "reasoning_effort": null,
+    "mode": "write",
+    "status": "READY",
+    "reason": "native effort embedded in the model id suffix (-high/-medium/-low); reasoning_effort stays null in the roster. Run a per-role smoke test on each machine before relying on it."
+  },
+  "deep-debugger": {
+    "provider": "Claude Code CLI",
+    "requested_model": "Opus 5.5",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high",
+    "mode": "read-only",
+    "status": "READY"
+  },
+  "code-reviewer": {
+    "provider": "Codex CLI",
+    "requested_model": "GPT-6.1 Sol",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "mode": "read-only",
+    "status": "READY"
+  },
+  "security-reviewer": {
+    "provider": "Claude Code CLI",
+    "requested_model": "Fable 5.1",
+    "model": "claude-fable-5-1",
+    "reasoning_effort": "medium",
+    "mode": "read-only",
+    "status": "READY"
+  },
+  "verifier": {
+    "provider": "Claude Code CLI",
+    "requested_model": "Sonnet 5.5",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "medium",
+    "mode": "read-execute",
+    "status": "READY"
+  },
+  "docs-mechanical": {
+    "provider": "Claude Code CLI",
+    "requested_model": "Sonnet 5.5",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "low",
+    "mode": "write",
+    "status": "READY"
+  }
+}
